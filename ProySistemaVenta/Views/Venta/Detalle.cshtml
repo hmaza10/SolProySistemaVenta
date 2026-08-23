@@ -1,0 +1,697 @@
+﻿@{
+    Layout = null;
+}
+
+@model ProySistemaVenta.Models.Venta
+
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<title>Detalle de Venta</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="~/css/detalle.css" />
+
+</head>
+
+<body>
+
+	<nav class="navbar navbar-expand-lg nav-hiraoka">
+
+		    <div class="container-fluid">
+
+		        <!-- LOGO -->
+		        <a class="navbar-brand text-white fw-bold"
+			   asp-controller="InicioAsesor"
+                   asp-action="InicioAsesor">
+		            Hiraoka
+		        </a>
+
+		        <!-- BOTON RESPONSIVE -->
+		        <button class="navbar-toggler"
+		                type="button"
+		                data-bs-toggle="collapse"
+		                data-bs-target="#menuPrincipal">
+
+		            <span class="navbar-toggler-icon"></span>
+
+		        </button>
+
+		        <!-- MENU -->
+		        <div class="collapse navbar-collapse"
+		             id="menuPrincipal">
+
+		            <ul class="navbar-nav me-auto">
+
+		                <!-- INICIO -->
+		                <li class="nav-item">
+
+		                    <a class="nav-link text-white menu-hover"
+						   asp-controller="InicioAsesor"
+                               asp-action="InicioAsesor">
+
+		                        Inicio
+
+		                    </a>
+
+		                </li>
+
+		                <!-- VENTA -->
+		                <li class="nav-item dropdown">
+
+		                    <a class="nav-link dropdown-toggle text-white menu-hover"
+		                       href="#"
+		                       role="button"
+		                       data-bs-toggle="dropdown">
+
+		                        Venta
+
+		                    </a>
+
+		                    <ul class="dropdown-menu animate-menu">
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               asp-controller="Venta"
+                                       asp-action="Nuevo">
+
+		                                Registrar Venta
+
+		                            </a>
+
+		                        </li>
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               asp-controller="Venta"
+                                       asp-action="Listado">
+
+		                                Listado de Ventas
+
+		                            </a>
+
+		                        </li>
+
+		                    </ul>
+
+		                </li>
+
+		                <!-- GARANTIA -->
+		                <li class="nav-item dropdown">
+
+		                    <a class="nav-link dropdown-toggle text-white menu-hover"
+		                       href="#"
+		                       role="button"
+		                       data-bs-toggle="dropdown">
+
+		                        Garantía
+
+		                    </a>
+
+		                    <ul class="dropdown-menu animate-menu">
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               asp-controller="Garantia"
+                                       asp-action="Nuevo">
+
+		                                Registrar Garantía
+
+		                            </a>
+
+		                        </li>
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               asp-controller="Garantia"
+                                       asp-action="Listado">
+
+		                                Listado de Garantías
+
+		                            </a>
+
+		                        </li>
+								
+															
+
+		                    </ul>
+
+		                </li>
+						
+						<!-- REPORTES -->
+						<li class="nav-item">
+
+						    <a class="nav-link text-white menu-hover"
+						       asp-controller="Reportes"
+                               asp-action="Index">
+
+						        Reportes
+
+						    </a>
+
+						</li>
+
+		            </ul>
+
+		            <!-- CERRAR SESION -->
+                   <a class="btn btn-dark btn-sm btn-logout"
+                               asp-controller="Login"
+                               asp-action="Logout">
+
+		                Cerrar Sesión
+
+		            </a>
+
+		        </div>
+
+		    </div>
+
+		</nav>
+	
+	
+<div class="container mt-4">
+
+
+<div class="card-section">
+
+    <h4 class="titulo-seccion">
+        Datos de la Venta
+    </h4>
+
+    <div class="row">
+
+        <div class="col-md-3">
+
+            <label>Tipo Documento</label>
+
+            <input type="text"
+                   class="form-control"
+                   value="@Model.TipoDocumento"
+                   readonly />
+
+        </div>
+
+        <div class="col-md-3">
+
+            <label>Serie</label>
+
+            <input type="text"
+                   class="form-control"
+                   value="@Model.Serie"
+                   readonly />
+
+        </div>
+
+        <div class="col-md-3">
+
+            <label>Número</label>
+
+            <input type="text"
+                   class="form-control"
+                   value="@Model.NumeroDocumento"
+                   readonly />
+
+        </div>
+
+        <div class="col-md-3">
+
+            <label>Estado</label>
+
+            <input type="text"
+                   class="form-control"
+                   value="@Model.Estado"
+                   readonly />
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <label>Cliente</label>
+
+            <input type="text"
+                   class="form-control"
+                   value="@($"{Model.Cliente.Nombres} {Model.Cliente.Apellidos}")"
+                   readonly>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <label>Asesor</label>
+
+            <input type="text"
+                   class="form-control"
+                   value="@($"{Model.Asesor.Nombres} {Model.Asesor.Apellidos}")"
+                   readonly>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <label>Fecha Venta</label>
+
+            <input type="text"
+                   class="form-control"
+                   value="@Model.FechaVenta"
+                   readonly />
+
+        </div>
+
+        <div class="col-md-4">
+
+            <label>Fecha Emisión</label>
+
+            <input type="text"
+                   class="form-control"
+                   value="@Model.FechaEmision"
+                   readonly />
+
+        </div>
+
+        <div class="col-md-4">
+
+            <label>Fecha Vencimiento</label>
+
+            <input type="text"
+                   class="form-control"
+                   value="@Model.FechaVencimiento"
+                   readonly />
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+		<div class="col-md-6">
+
+		    <label>Método de Pago</label>
+
+		    <input type="text"
+		           class="form-control"
+		           value="@Model.Pago?.MetodoPago"
+		           readonly>
+
+		</div>
+		
+		
+
+        <div class="col-md-6">
+
+            <label>Tipo Entrega</label>
+
+            <input type="text"
+                   class="form-control"
+                   value="@Model.TipoEntrega"
+                   readonly />
+
+        </div>
+		
+		<div class="col-md-12 mt-4">
+
+		    <h5 class="titulo-seccion">
+		        Información del Pago
+		    </h5>
+
+		</div>
+		
+		@if (Model.Pago?.MetodoPago == "TARJETA"){
+		<div class="row">
+
+		    <div class="col-md-4">
+
+		        <label>Tipo Tarjeta</label>
+
+		        <input
+		            class="form-control"
+		            value="@Model.Pago?.TipoTarjeta"
+		            readonly>
+
+		    </div>
+
+		    <div class="col-md-4">
+
+		        <label>Banco</label>
+
+		        <input
+		            class="form-control"
+		            value="@Model.Pago?.Banco"
+		            readonly>
+
+		    </div>
+
+		    <div class="col-md-4">
+
+		        <label>Cuotas</label>
+
+		        <input
+		            class="form-control"
+		            value="@Model.Pago?.NumeroCuotas"
+		            readonly>
+
+		    </div>
+
+		</div>
+		}
+		
+		@if (Model.Pago?.MetodoPago == "TRANSFERENCIA"){
+		<div class="row">
+
+		    <div class="col-md-6">
+
+		        <label>Banco</label>
+
+		        <input
+		            class="form-control"
+		            value="@Model.Pago?.Banco"
+		            readonly>
+
+		    </div>
+
+		    <div class="col-md-6">
+
+		        <label>N° Operación</label>
+
+		        <input
+		            class="form-control"
+		            value="@Model.Pago?.NumeroOperacion"
+		            readonly>
+
+		    </div>
+
+		</div>
+		}
+
+		@if (Model.Pago?.MetodoPago == "BILLETERA"){
+		<div class="row">
+
+		    <div class="col-md-6">
+
+		        <label>Billetera</label>
+
+		        <input
+		            class="form-control"
+		            value="@Model.Pago?.TipoBilletera"
+		            readonly>
+
+		    </div>
+
+		    <div class="col-md-6">
+
+		        <label>N° Operación</label>
+
+		        <input
+		            class="form-control"
+		            value="@Model.Pago?.NumeroOperacion"
+		            readonly>
+
+		    </div>
+
+		</div>
+		}
+
+		@if (Model.Pago?.MetodoPago == "CREDITO_HIRAOKA"){
+		<div class="row">
+
+		    <div class="col-md-3">
+
+		        <label>Total Venta</label>
+
+		        <input class="form-control"
+		               value="@Model.Total"
+		               readonly>
+
+		    </div>
+
+		    <div class="col-md-3">
+
+		        <label>Cuota Inicial</label>
+
+		        <input class="form-control"
+		               value="@Model.Pago?.CuotaInicial"
+		               readonly>
+
+		    </div>
+
+		    <div class="col-md-3">
+
+		        <label>Plazo</label>
+
+		        <input class="form-control"
+		               value="@Model.Pago?.PlazoMeses meses"
+		               readonly>
+
+		    </div>
+
+		    <div class="col-md-3">
+
+		        <label>N° Cuotas</label>
+
+		        <input class="form-control"
+		               value="@Model.Pago?.NumeroCuotas"
+		               readonly>
+
+		    </div>
+
+		</div>
+
+		<br>
+		}
+
+		@if (Model.Pago?.MetodoPago == "CREDITO_HIRAOKA"){
+		<div class="row">
+
+		    <div class="col-md-4">
+
+		        <label>Saldo Financiado</label>
+
+		        <input class="form-control"
+					   value="@((Model.Total - (Model.Pago?.CuotaInicial ?? 0)).ToString("0.00"))"
+		               readonly>
+
+		    </div>
+
+		    <div class="col-md-4">
+
+		        <label>Monto por Cuota</label>
+
+		        <input class="form-control"
+		               value="@Model.Pago?.MontoCuota"
+		               readonly>
+
+		    </div>
+
+		</div>
+		}
+
+		@if (Model.TipoEntrega == "Delivery"){
+		<div class="col-md-12 mt-3">
+
+		    <h5 class="titulo-seccion">
+		        Datos de la Entrega
+		    </h5>
+
+		    <div class="row">
+
+		        <div class="col-md-8">
+
+		            <label>Dirección de Entrega</label>
+
+		            <input type="text"
+                           class="form-control"
+                           value="@Model.DireccionEntrega"
+                           readonly />
+
+		        </div>
+
+		        <div class="col-md-4">
+
+		            <label>Referencia</label>
+
+		            <input type="text"
+                           class="form-control"
+                           value="@Model.ReferenciaEntrega"
+                           readonly />
+
+		        </div>
+
+		    </div>
+
+		</div>
+		}
+		
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+        <div class="col-md-12">
+
+            <label>Observaciones</label>
+
+            <textarea
+             class="form-control"
+             rows="3"
+             readonly>@Model.Observaciones</textarea>
+
+        </div>
+		
+
+    </div>
+
+</div>
+
+<div class="card-section">
+
+    <h4 class="titulo-seccion">
+        Productos Vendidos
+    </h4>
+
+    <table class="table table-bordered table-hover">
+
+        <thead>
+
+            <tr>
+
+				<th>Producto</th>
+
+				<th>Garantía Fábrica</th>
+
+				 <th>Garantía Extendida</th>
+
+				 <th>Costo Garantía</th>
+
+				 <th>Cantidad</th>
+
+				 <th>Precio Unitario</th>
+
+				 <th>Subtotal</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+			@foreach (var d in Model.Detalles)
+              {
+               <tr>
+                 <td>@d.Producto.Nombre</td>
+                 <td>@d.Producto.GarantiaMeses meses</td>
+
+               <td>
+                  @(d.GarantiaExtendidaMeses > 0
+                  ? d.GarantiaExtendidaMeses + " meses"
+                  : "Sin garantía")
+               </td>
+
+                  <td>@d.CostoGarantia</td>
+                  <td>@d.Cantidad</td>
+                  <td>@d.PrecioUnitario</td>
+                  <td>@d.Subtotal</td>
+               </tr>
+              }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div class="card-section">
+
+    <div class="row">
+
+        <div class="col-md-8"></div>
+
+        <div class="col-md-4">
+
+            <div class="total-box">
+
+                <h5>
+                    Resumen de Totales
+                </h5>
+
+                <hr>
+
+                <p>
+
+                    <strong>Subtotal:</strong>
+
+                    <span>@Model.Subtotal</span>
+
+                </p>
+
+                <p>
+
+                    <strong>IGV:</strong>
+
+                    <span>@Model.Igv</span>
+
+                </p>
+
+                <p>
+
+                    <strong>Total:</strong>
+
+                    <span>@Model.Total</span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+	<a asp-controller="Venta"
+	   asp-action="Listado"
+	   class="btn btn-secondary">
+
+        Volver al Listado
+
+    </a>
+	
+	<a asp-controller="Venta"
+	   asp-action="Pdf"
+	   asp-route-id="@Model.IdVenta"
+	   class="btn btn-danger">
+
+	   Descargar PDF
+
+	</a>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

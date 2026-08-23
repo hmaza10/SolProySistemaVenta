@@ -1,0 +1,103 @@
+﻿body {
+    background: #f5f5f5;
+}
+
+.nav-hiraoka {
+    background: #e30613;
+}
+
+    .nav-hiraoka .navbar-brand {
+        color: white !important;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .nav-hiraoka .nav-link {
+        color: white !important;
+        font-weight: 500;
+    }
+
+        .nav-hiraoka .nav-link:hover {
+            color: #ffd9d9 !important;
+        }
+
+/* Efecto hover en menú */
+.menu-hover {
+    transition: all 0.3s ease;
+}
+
+    .menu-hover:hover {
+        transform: scale(1.05);
+        color: #ffd9d9 !important;
+    }
+
+/* ===== EFECTO DROPDOWN ===== */
+.dropdown-menu {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    overflow: hidden;
+    /* animación base */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    display: block;
+    visibility: hidden;
+}
+
+    /* cuando Bootstrap lo activa */
+    .dropdown-menu.show {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+    }
+
+/* items */
+.dropdown-item {
+    transition: all 0.2s ease;
+}
+
+    .dropdown-item:hover {
+        background: #e30613;
+        color: white;
+        transform: translateX(5px);
+    }
+
+
+.btn-logout {
+    background: #212529;
+    color: white;
+}
+
+    .btn-logout:hover {
+        background: black;
+        color: white;
+    }
+
+.card-section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+
+.titulo-seccion {
+    color: #e30613;
+    font-weight: bold;
+    border-bottom: 2px solid #e30613;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.table thead {
+    background: #e30613;
+    color: white;
+}
+
+.total-box {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 10px;
+}

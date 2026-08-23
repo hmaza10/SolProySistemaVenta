@@ -1,0 +1,678 @@
+﻿@model ProySistemaVenta.Models.Garantia
+
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Gestión de Garantías Hiraoka</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet" href="~/css/garantia.css" />
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg nav-hiraoka">
+
+	<div class="container-fluid">
+
+		<!-- LOGO -->
+			<a class="navbar-brand text-white fw-bold" asp-controller="InicioAsesor" asp-action="InicioAsesor">
+		  Hiraoka
+		 </a>
+
+		 <!-- BOTON RESPONSIVE -->
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+
+		  <span class="navbar-toggler-icon"></span>
+
+		</button>
+
+		<!-- MENU -->
+		<div class="collapse navbar-collapse" id="menuPrincipal">
+
+		<ul class="navbar-nav me-auto">
+
+		   <!-- INICIO -->
+		   <li class="nav-item">
+		     <a class="nav-link text-white menu-hover" asp-controller="InicioAsesor" asp-action="InicioAsesor">
+		     Inicio
+			 </a>
+		   </li>
+
+		   <!-- VENTA -->
+		    <li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle text-white menu-hover" href="#" role="button" data-bs-toggle="dropdown">
+				Venta
+				</a>
+
+		          <ul class="dropdown-menu animate-menu">
+					 <li>
+						 <a class="dropdown-item" asp-controller="Venta" asp-action="Nuevo">
+						 Registrar Venta
+						</a>
+		              </li>
+
+		              <li>
+						  <a class="dropdown-item" asp-controller="Venta" asp-action="Listado">
+						  Listado de Ventas
+						  </a>
+		              </li>
+		          </ul>
+		    </li>
+
+            <!-- GARANTIA -->
+		     <li class="nav-item dropdown">
+				 <a class="nav-link dropdown-toggle text-white menu-hover" href="#" role="button" data-bs-toggle="dropdown">
+				 Garantía
+				 </a>
+				 
+				   <ul class="dropdown-menu animate-menu">
+					   <li>
+						   <a class="dropdown-item" asp-controller="Garantia" asp-action="Nuevo">
+	                       Registrar Garantía
+						   </a>
+					   </li>
+
+		               <li>
+						   <a class="dropdown-item" asp-controller="Garantia" asp-action="Listado">
+						   Listado de Garantías
+						   </a>
+		               </li>
+				   </ul> 
+			 </li>
+
+			<!-- REPORTES -->
+			 <li class="nav-item">
+				 <a class="nav-link text-white menu-hover" asp-controller="Reportes" asp-action="Index">
+				 Reportes
+				 </a>
+			</li>
+
+		</ul>
+
+		<!-- CERRAR SESION -->
+         <a class="btn btn-dark btn-sm btn-logout" asp-controller="Login" asp-action="Logout">
+		 Cerrar Sesión
+		 </a>
+
+		</div>
+
+	</div>
+
+</nav>
+	
+<div class="container mt-4 mb-5">
+
+    <div class="header-hiraoka">
+
+        <h2 class="mb-0">
+
+            Registrar Garantía Hiraoka
+
+        </h2>
+
+    </div>
+	
+	@if (ViewBag.Mensaje != null)
+    { 
+    <div class="alert alert-success mt-3">
+
+        @ViewBag.Mensaje
+
+    </div>
+    }
+	
+	<div class="mt-3">
+
+	    @if (ViewBag.Error != null)
+        {
+        <div class="alert alert-danger mt-3">
+
+          @ViewBag.Error
+
+        </div>
+        }
+	</div>
+
+    <div class="card-section">
+
+        <h4 class="titulo-seccion">
+
+            Buscar Cliente
+
+        </h4>
+
+        <form asp-action="BuscarCliente" method="post">
+
+            <div class="row">
+
+                <div class="col-md-3">
+
+                    <label>DNI</label>
+
+                    <input type="text" name="dni" class="form-control" maxlength="8" required>
+
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end">
+
+                    <button class="btn btn-primary w-100">
+
+                        Buscar Cliente
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+	
+	@if (ViewBag.Cliente != null){
+	<div class="card-section">
+
+	    <h4 class="titulo-seccion">
+
+	        Datos del Cliente
+
+	    </h4>
+
+	    <div class="row">
+
+	        <div class="col-md-3">
+
+	            <label>DNI</label>
+
+	            <input type="text" class="form-control" value="@ViewBag.Cliente.Dni" readonly />
+
+	        </div>
+
+	        <div class="col-md-5">
+
+	            <label>Cliente</label>
+
+	            <input type="text" class="form-control" value="@($"{ViewBag.Cliente.Nombres} {ViewBag.Cliente.Apellidos}")" readonly>
+
+	        </div>
+
+	        <div class="col-md-4">
+
+	            <label>Teléfono</label>
+
+	            <input type="text" class="form-control" value="@ViewBag.Cliente.Telefono" readonly>
+
+	        </div>
+
+	    </div>
+
+	    <div class="row mt-3">
+
+	        <div class="col-md-8">
+
+	            <label>Correo</label>
+
+	            <input type="text" class="form-control" value="@ViewBag.Cliente.Correo" readonly>
+
+	        </div>
+
+	        <div class="col-md-4">
+
+	            <label>Estado</label>
+
+	            <input type="text" class="form-control" value="@ViewBag.Cliente.Estado" readonly>
+
+	        </div>
+
+	    </div>
+
+	    <div class="row mt-3">
+
+	        <div class="col-md-12">
+
+	            <label>Dirección</label>
+
+	            <input type="text" class="form-control" value="@ViewBag.Cliente.Direccion" readonly>
+
+	        </div>
+
+	    </div>
+
+	</div>
+	}
+	
+	@if (ViewBag.Ventas != null){
+	<div class="card-section">
+
+	    <h4 class="titulo-seccion">
+
+	        Ventas del Cliente
+
+	    </h4>
+
+	    <table class="table table-bordered table-hover">
+
+	        <thead>
+
+	            <tr>
+
+	                <th>ID Venta</th>
+
+	                <th>Fecha</th>
+
+	                <th>Documento</th>
+
+	                <th>Total</th>
+
+	                <th>Estado</th>
+					
+					<th>Tipo Pago</th>
+
+	                <th>Acción</th>
+
+	            </tr>
+
+	        </thead>
+
+	        <tbody>
+
+				@foreach (Venta v in ViewBag.Ventas){
+	            <tr>
+
+	                <td>@v.IdVenta</td>
+
+	                <td>@v.FechaVenta.ToString("dd/MM/yyyy")</td>
+
+	                <td>
+
+	                    @v.Serie - @v.NumeroDocumento
+
+	                </td>
+
+	                <td>S/. @v.Total.ToString("N2")</td>
+
+	                <td>@v.Estado</td>
+								<td>@(v.Pago != null ? v.Pago.MetodoPago : "-")</td>
+
+	                <td>
+						@if (v.Estado == "ACTIVO"){
+						<a asp-action="SeleccionarVenta" asp-route-idVenta="@v.IdVenta" class="btn btn-hiraoka btn-sm">
+					    Seleccionar
+						</a>
+						}
+
+						else{
+						<button class="btn btn-danger btn-sm" disabled>
+						Venta anulada
+						</button>
+						}
+
+	                </td>
+
+	            </tr>
+				}
+
+	        </tbody>
+
+	    </table>
+
+	</div>
+	}
+
+	@if (ViewBag.Detalles != null){
+	<div class="card-section">
+
+	    <h4 class="titulo-seccion">
+
+	        Productos de la Venta
+
+	    </h4>
+
+	    <table class="table table-bordered table-hover">
+
+	        <thead>
+
+	            <tr>
+
+	                <th>ID Detalle</th>
+
+	                <th>Código</th>
+
+	                <th>Producto</th>
+
+	                <th>Cantidad</th>
+
+	                <th>Precio</th>
+
+	                <th>Subtotal</th>
+
+					<th>Garantía Base</th>
+					
+					<th>Ext.</th>
+					
+					<th>Total</th>
+					
+					<th>Vence</th>
+					
+					<th>Estado</th>
+					
+					<th>Acción</th>
+					
+	            </tr>
+
+	        </thead>
+
+	        <tbody>
+
+				@foreach (DetalleVenta d in ViewBag.Detalles){
+	            <tr>
+
+	                <td>@d.IdDetalle</td>
+
+	                <td>@d.Producto.Codigo</td>
+
+	                <td>@d.Producto.Nombre</td>
+
+	                <td>@d.Cantidad</td>
+
+	                <td>S/. @d.PrecioUnitario.ToString("N2")</td>
+
+	                <td>S/. @d.Subtotal.ToString("N2")</td>
+
+					<td>
+
+					@d.Producto.GarantiaMeses meses
+
+					</td>
+					
+					<td>
+
+					 @d.GarantiaExtendidaMeses meses
+
+					</td>
+					
+					<td>
+
+					@(d.Producto.GarantiaMeses + d.GarantiaExtendidaMeses) meses
+
+					</td>
+					
+					<td>
+						@if (ViewBag.FechasVencimiento != null)
+                        {
+                        var fechas = (Dictionary<int, DateTime>)ViewBag.FechasVencimiento;
+                        @fechas[d.IdDetalle].ToString("dd/MM/yyyy")
+                        }
+                        else
+                        {
+                        @:-
+                        }
+					</td>
+					
+					<td>
+				    @if (ViewBag.GarantiasVigentes != null)
+                    {
+                    var estados = (Dictionary<int, bool>)ViewBag.GarantiasVigentes;
+                    if (estados[d.IdDetalle])
+                    {
+                     <span class="badge bg-success">
+                      VIGENTE
+                    </span>
+                    }
+                    else
+                    {
+                     <span class="badge bg-danger">
+
+                      VENCIDA
+
+                    </span>
+                    }
+                    }
+					</td>
+
+	                <td>
+
+	                    <a asp-action="SeleccionarDetalle" asp-route-idDetalle="@d.IdDetalle" class="btn btn-hiraoka btn-sm">
+
+	                        Seleccionar
+
+	                    </a>
+
+	                </td>
+
+	            </tr>
+				}
+
+	        </tbody>
+
+	    </table>
+
+	</div>
+	}
+	
+	@if (ViewBag.DetalleSeleccionado != null){
+	<div class="card-section">
+
+	    <h4 class="titulo-seccion">
+
+	        Registrar Garantía
+
+	    </h4>
+
+	    <form asp-action="Registrar" method="post">
+
+	        <input asp-for="IdDetalle" type="hidden" />
+
+	        <!-- FILA 1 -->
+
+	        <div class="row">
+				
+				<div class="col-md-3">
+					
+					<label>Código Garantía</label>
+					
+					<input asp-for="Codigo" class="form-control" readonly />
+				
+				</div>
+
+				<div class="col-md-2">
+
+				     <label>Fecha Venta</label>
+
+				     <input type="text" class="form-control" value="@(((DateTime)ViewBag.FechaCompra).ToString("dd/MM/yyyy"))" readonly>
+
+				</div>
+
+				<div class="col-md-3">
+
+				    <label>Fecha Registro</label>
+
+				    <input type="text" class="form-control" value="@(((DateTime)ViewBag.FechaRegistroGarantia).ToString("dd/MM/yyyy"))" readonly>
+
+				    <input asp-for="FechaSolicitud" type="hidden"/>
+
+				</div>
+
+	            <div class="col-md-3">
+
+	                <label>Fecha Vencimiento</label>
+
+	                <input type="date" class="form-control" value="@(((DateTime)ViewBag.FechaVencimiento).ToString("yyyy-MM-dd"))" readonly>
+
+	            </div>
+
+	            <div class="col-md-3">
+
+	                <label>Estado Garantía</label>
+
+	                <input type="text" class="form-control" value="@(ViewBag.Vigente ? "VIGENTE" : "VENCIDA")" readonly>
+
+	            </div>
+
+	        </div>
+
+	        <!-- FILA 2 -->
+
+	        <div class="row mt-3">
+
+	            <div class="col-md-2">
+
+	                <label>Código</label>
+
+	                <input type="text" class="form-control" value="@ViewBag.DetalleSeleccionado.Producto.Codigo" readonly>
+
+	            </div>
+
+	            <div class="col-md-4">
+
+	                <label>Producto</label>
+
+	                <input type="text" class="form-control" value="@ViewBag.DetalleSeleccionado.Producto.Nombre" readonly>
+
+	            </div>
+
+	            <div class="col-md-2">
+
+	                <label>Cantidad</label>
+
+	                <input type="text" class="form-control" value="@ViewBag.DetalleSeleccionado.Cantidad" readonly>
+
+	            </div>
+
+	            <div class="col-md-2">
+
+	                <label>Garantía Total</label>
+
+	                <input type="text" class="form-control" value="@(ViewBag.DetalleSeleccionado.Producto.GarantiaMeses + ViewBag.DetalleSeleccionado.GarantiaExtendidaMeses) meses" readonly>
+
+	            </div>
+
+	            <div class="col-md-2">
+
+	                <label>Estado Solicitud</label>
+
+	                <input asp-for="Estado" class="form-control" readonly />
+
+	            </div>
+
+	        </div>
+
+	        <!-- MOTIVO -->
+
+	        <div class="row mt-4">
+
+	            <div class="col-md-12">
+
+	                <label>Motivo de la Garantía</label>
+
+	                <textarea asp-for="Motivo" class="form-control" rows="4" required></textarea>
+					
+					<span asp-validation-for="Motivo" class="text-danger"></span>
+
+	            </div>
+
+	        </div>
+
+	        <!-- OBSERVACIONES -->
+
+	        <div class="row mt-3">
+
+	            <div class="col-md-12">
+
+	                <label>Observaciones</label>
+
+	                <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
+					
+					<span asp-validation-for="Observaciones" class="text-danger"></span>
+
+	            </div>
+
+	        </div>
+
+	        <!-- MENSAJES -->
+
+			@if (ViewBag.Vigente == true && ViewBag.YaRegistrada == false){
+			<div class="alert alert-success mt-4">
+
+	            <strong>✔ Garantía vigente.</strong>
+
+	            Puede registrar la solicitud.
+
+	        </div>
+			}
+
+			@if (ViewBag.Vigente == false && ViewBag.DetalleSeleccionado != null){
+			<div class="alert alert-danger mt-4">
+
+			    <strong>✘ Garantía vencida.</strong>
+
+			    No es posible registrar la solicitud.
+
+			</div>
+			}
+
+			@if (ViewBag.YaRegistrada == true){
+			<div class="alert alert-warning mt-4">
+
+			    <strong>⚠ Este producto ya tiene una garantía registrada.</strong>
+
+			</div>
+			}
+
+	        <!-- BOTONES -->
+
+	        <div class="text-end mt-4">
+
+	            <a asp-action="Nuevo" class="btn btn-secondary">
+
+	                Cancelar
+
+	            </a>
+
+				<button type="submit" class="btn btn-danger" @(ViewBag.YaRegistrada == true || ViewBag.Vigente == false ? "disabled" : "")>
+						
+				    Registrar Garantía
+					
+				</button>
+
+	            <a asp-action="Listado" class="btn btn-warning">
+
+	                Ver Garantías
+
+	            </a>
+
+	        </div>
+
+	    </form>
+
+	</div>
+	}
+</div>
+<partial name="_ValidationScriptsPartial" />
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+

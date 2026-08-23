@@ -1,0 +1,246 @@
+﻿body {
+    background: #f5f5f5;
+}
+
+.header-hiraoka {
+    background: #D71920;
+    color: white;
+    padding: 20px;
+    border-radius: 10px 10px 0 0;
+}
+
+.card-section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,.10);
+}
+
+.titulo-seccion {
+    color: #D71920;
+    font-weight: bold;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #D71920;
+    padding-bottom: 5px;
+}
+
+.btn-hiraoka {
+    background: #D71920;
+    color: white;
+    border: none;
+}
+
+    .btn-hiraoka:hover {
+        background: #B11217;
+        color: white;
+    }
+
+.table thead {
+    background: #D71920;
+    color: white;
+}
+
+.totales {
+    border: 2px solid #D71920;
+    border-radius: 10px;
+    padding: 15px;
+    background: white;
+}
+
+.nav-hiraoka {
+    background: #e30613;
+    padding: 0;
+}
+
+    .nav-hiraoka .navbar-brand {
+        color: white !important;
+        font-weight: bold;
+        font-size: 24px;
+    }
+
+    .nav-hiraoka .nav-link {
+        color: white !important;
+        font-weight: 500;
+        margin-left: 15px;
+    }
+
+        .nav-hiraoka .nav-link:hover {
+            color: #ffd9d9 !important;
+        }
+
+/* Efecto hover en menú */
+.menu-hover {
+    transition: all 0.3s ease;
+}
+
+    .menu-hover:hover {
+        transform: scale(1.05);
+        color: #ffd9d9 !important;
+    }
+
+/* ===== EFECTO DROPDOWN ===== */
+.dropdown-menu {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    overflow: hidden;
+    /* animación base */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    display: block;
+    visibility: hidden;
+}
+
+    /* cuando Bootstrap lo activa */
+    .dropdown-menu.show {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+    }
+
+/* items */
+.dropdown-item {
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: #e30613;
+    color: white;
+    transform: translateX(5px);
+}
+
+.btn-logout {
+    background: #212529;
+    color: white;
+    border: none;
+}
+
+.btn-logout:hover {
+    background: #000;
+    color: white;
+}
+
+/*===== TABLA GARANTIAS ========*/
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.tabla-garantias {
+    min-width: 1450px;
+    white-space: nowrap;
+}
+
+.tabla-garantias thead th {
+    background: #D71920;
+    color: white;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tabla-garantias td {
+    vertical-align: middle;
+    padding: 12px;
+}
+
+.tabla-garantias td:nth-child(1) {
+    width: 110px;
+    font-weight: bold;
+}
+
+.tabla-garantias td:nth-child(2) {
+    width: 110px;
+}
+
+.tabla-garantias td:nth-child(3) {
+    width: 170px;
+}
+
+.tabla-garantias td:nth-child(4) {
+    width: 190px;
+}
+
+.tabla-garantias td:nth-child(5) {
+    width: 300px;
+    white-space: normal;
+}
+
+.tabla-garantias td:nth-child(6) {
+    width: 120px;
+    text-align: center;
+}
+
+.tabla-garantias td:nth-child(7) {
+    width: 120px;
+    text-align: center;
+}
+
+.tabla-garantias td:nth-child(8) {
+    width: 140px;
+    text-align: center;
+}
+
+.tabla-garantias td:nth-child(9) {
+    width: 220px;
+    text-align: center;
+}
+
+.tabla-garantias td {
+    vertical-align: middle;
+}
+
+.tabla-garantias td:last-child {
+    width: 180px;
+}
+
+.tabla-garantias td .d-flex {
+    justify-content: center;
+    gap: 6px;
+}
+
+.tabla-garantias .btn {
+    padding: 4px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+    min-width: auto;
+}
+
+.tabla-garantias .btn i {
+    margin-right: 5px;
+}
+
+.pagination {
+    justify-content: center;
+    margin-top: 20px;
+    gap: 5px;
+}
+
+.pagination .page-item .page-link {
+    color: #D71920;
+    border: 1px solid #D71920;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 600;
+    background: #fff;
+    transition: all .25s ease;
+}
+
+.pagination .page-item .page-link:hover {
+    background: #D71920;
+    color: #fff;
+    border-color: #D71920;
+}
+
+.pagination .page-item.active .page-link {
+    background: #D71920;
+    border-color: #D71920;
+    color: #fff;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #999;
+    background: #f8f9fa;
+    border-color: #ddd;
+}

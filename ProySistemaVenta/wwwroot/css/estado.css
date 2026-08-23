@@ -1,0 +1,124 @@
+﻿body {
+    background: #f5f5f5;
+}
+
+.header-hiraoka {
+    background: #D71920;
+    color: white;
+    padding: 20px;
+    border-radius: 10px 10px 0 0;
+}
+
+.card-section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,.10);
+}
+
+.titulo-seccion {
+    color: #D71920;
+    font-weight: bold;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #D71920;
+    padding-bottom: 5px;
+}
+
+.btn-hiraoka {
+    background: #D71920;
+    color: white;
+    border: none;
+}
+
+    .btn-hiraoka:hover {
+        background: #B11217;
+        color: white;
+    }
+
+.table thead {
+    background: #D71920;
+    color: white;
+}
+
+.totales {
+    border: 2px solid #D71920;
+    border-radius: 10px;
+    padding: 15px;
+    background: white;
+}
+
+.nav-hiraoka {
+    background: #e30613;
+    padding: 0;
+}
+
+    .nav-hiraoka .navbar-brand {
+        color: white !important;
+        font-weight: bold;
+        font-size: 24px;
+    }
+
+    .nav-hiraoka .nav-link {
+        color: white !important;
+        font-weight: 500;
+        margin-left: 15px;
+    }
+
+        .nav-hiraoka .nav-link:hover {
+            color: #ffd9d9 !important;
+        }
+
+/* Efecto hover en menú */
+.menu-hover {
+    transition: all 0.3s ease;
+}
+
+    .menu-hover:hover {
+        transform: scale(1.05);
+        color: #ffd9d9 !important;
+    }
+
+/* ===== EFECTO DROPDOWN ===== */
+.dropdown-menu {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    overflow: hidden;
+    /* animación base */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    display: block;
+    visibility: hidden;
+}
+
+    /* cuando Bootstrap lo activa */
+    .dropdown-menu.show {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+    }
+
+/* items */
+.dropdown-item {
+    transition: all 0.2s ease;
+}
+
+    .dropdown-item:hover {
+        background: #e30613;
+        color: white;
+        transform: translateX(5px);
+    }
+
+
+.btn-logout {
+    background: #212529;
+    color: white;
+    border: none;
+}
+
+    .btn-logout:hover {
+        background: #000;
+        color: white;
+    }

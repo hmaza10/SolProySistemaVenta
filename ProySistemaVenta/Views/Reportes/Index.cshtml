@@ -1,0 +1,233 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Reportes</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet" href="~/css/reportes.css" />
+
+</head>
+
+<body>
+
+	<nav class="navbar navbar-expand-lg nav-hiraoka">
+
+	<div class="container-fluid">
+
+		<!-- LOGO -->
+		<a class="navbar-brand text-white fw-bold" asp-controller="InicioAsesor" asp-action="InicioAsesor">
+		  Hiraoka
+		 </a>
+
+		 <!-- BOTON RESPONSIVE -->
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+
+		  <span class="navbar-toggler-icon"></span>
+
+		</button>
+
+		<!-- MENU -->
+		<div class="collapse navbar-collapse" id="menuPrincipal">
+
+		<ul class="navbar-nav me-auto">
+
+		   <!-- INICIO -->
+		   <li class="nav-item">
+		     <a class="nav-link text-white menu-hover" asp-controller="InicioAsesor" asp-action="InicioAsesor">
+		     Inicio
+			 </a>
+		   </li>
+
+		   <!-- VENTA -->
+		    <li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle text-white menu-hover" href="#" role="button" data-bs-toggle="dropdown">
+				Venta
+				</a>
+
+		          <ul class="dropdown-menu animate-menu">
+					 <li>
+						 <a class="dropdown-item" asp-controller="Venta" asp-action="Nuevo">
+						 Registrar Venta
+						</a>
+		              </li>
+
+		              <li>
+						  <a class="dropdown-item" asp-controller="Venta" asp-action="Listado">
+						  Listado de Ventas
+						  </a>
+		              </li>
+		          </ul>
+		    </li>
+
+            <!-- GARANTIA -->
+		     <li class="nav-item dropdown">
+				 <a class="nav-link dropdown-toggle text-white menu-hover" href="#" role="button" data-bs-toggle="dropdown">
+				 Garantía
+				 </a>
+				 
+				   <ul class="dropdown-menu animate-menu">
+					   <li>
+						   <a class="dropdown-item" asp-controller="Garantia" asp-action="Nuevo">
+	                       Registrar Garantía
+						   </a>
+					   </li>
+
+		               <li>
+						   <a class="dropdown-item" asp-controller="Garantia" asp-action="Listado">
+						   Listado de Garantías
+						   </a>
+		               </li>
+				   </ul> 
+			 </li>
+
+			<!-- REPORTES -->
+			 <li class="nav-item">
+				 <a class="nav-link text-white menu-hover" asp-controller="Reportes" asp-action="Index">
+				 Reportes
+				 </a>
+			</li>
+
+		</ul>
+
+		<!-- CERRAR SESION -->
+         <a class="btn btn-dark btn-sm btn-logout" asp-controller="Login" asp-action="Logout">
+		 Cerrar Sesión
+		 </a>
+
+		</div>
+
+	</div>
+
+</nav>
+	
+
+	<div class="hero-hiraoka">
+
+	    <h1>
+	        Centro de Reportes
+	    </h1>
+
+	    <p>
+	        Consulte, analice y exporte la información comercial del sistema.
+	    </p>
+
+	</div>
+	
+	<div class="container mt-4">
+
+	    <div class="header-hiraoka">
+	        <h2>
+	            Reportes Disponibles
+	        </h2>
+	    </div>
+
+	</div>
+	
+	
+	<div class="row mt-4 justify-content-center">
+
+	    <!-- REPORTE VENTAS -->
+
+	    <div class="col-lg-5 col-md-6 mb-4">
+
+	        <div class="reporte-card">
+
+	            <div class="reporte-header">
+
+	                <div class="reporte-icon">
+	                    📈
+	                </div>
+
+	                <h3>
+	                    Ventas
+	                </h3>
+
+	            </div>
+
+	            <div class="reporte-body">
+	                <h4>
+	                    Reporte General
+	                </h4>
+	                <p>
+	                    Consulte todas las ventas registradas,
+	                    aplique filtros por fechas y exporte
+	                    la información en PDF o Excel.
+	                </p>
+	            </div>
+
+	            <div class="reporte-footer">
+					<a asp-controller="Reportes" asp-action="Ventas" class="btn btn-reporte">
+						Abrir Reporte
+					</a>
+	            </div>
+
+	        </div>
+
+	    </div>
+
+	    <!-- REPORTE GARANTIAS -->
+
+	    <div class="col-lg-5 col-md-6 mb-4">
+
+	        <div class="reporte-card">
+
+	            <div class="reporte-header">
+
+	                <div class="reporte-icon">
+	                    🛡️
+	                </div>
+
+	                <h3>
+	                    Garantías
+	                </h3>
+
+	            </div>
+
+	            <div class="reporte-body">
+	                <h4>
+	                    Seguimiento
+	                </h4>
+
+	                <p>
+	                    Visualice todas las garantías
+	                    registradas, estados,
+	                    vencimientos y solicitudes.
+	                </p>
+	            </div>
+
+	            <div class="reporte-footer">
+					<a asp-controller="Reportes" asp-action="Garantias" class="btn btn-reporte">
+						Abrir Reporte
+					</a>
+	            </div>
+
+	        </div>
+
+	    </div>
+
+	</div>
+	
+		
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+	</body>
+
+	</html>
+	
+	
+	

@@ -1,0 +1,258 @@
+﻿@model ProySistemaVenta.Models.Garantia
+
+@{
+	Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Gestión de Garantías Hiraoka</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet" href="~/css/estado.css" />
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg nav-hiraoka">
+
+	<div class="container-fluid">
+
+		<!-- LOGO -->
+		<a class="navbar-brand text-white fw-bold" asp-controller="InicioAsesor" asp-action="InicioAsesor">
+		  Hiraoka
+		 </a>
+
+		 <!-- BOTON RESPONSIVE -->
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+
+		  <span class="navbar-toggler-icon"></span>
+
+		</button>
+
+		<!-- MENU -->
+		<div class="collapse navbar-collapse" id="menuPrincipal">
+
+		<ul class="navbar-nav me-auto">
+
+		   <!-- INICIO -->
+		   <li class="nav-item">
+		     <a class="nav-link text-white menu-hover" asp-controller="InicioAsesor" asp-action="InicioAsesor">
+		     Inicio
+			 </a>
+		   </li>
+
+		   <!-- VENTA -->
+		    <li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle text-white menu-hover" href="#" role="button" data-bs-toggle="dropdown">
+				Venta
+				</a>
+
+		          <ul class="dropdown-menu animate-menu">
+					 <li>
+						 <a class="dropdown-item" asp-controller="Venta" asp-action="Nuevo">
+						 Registrar Venta
+						</a>
+		              </li>
+
+		              <li>
+						  <a class="dropdown-item" asp-controller="Venta" asp-action="Listado">
+						  Listado de Ventas
+						  </a>
+		              </li>
+		          </ul>
+		    </li>
+
+            <!-- GARANTIA -->
+		     <li class="nav-item dropdown">
+				 <a class="nav-link dropdown-toggle text-white menu-hover" href="#" role="button" data-bs-toggle="dropdown">
+				 Garantía
+				 </a>
+				 
+				   <ul class="dropdown-menu animate-menu">
+					   <li>
+						   <a class="dropdown-item" asp-controller="Garantia" asp-action="Nuevo">
+	                       Registrar Garantía
+						   </a>
+					   </li>
+
+		               <li>
+						   <a class="dropdown-item" asp-controller="Garantia" asp-action="Listado">
+						   Listado de Garantías
+						   </a>
+		               </li>
+				   </ul> 
+			 </li>
+
+			<!-- REPORTES -->
+			 <li class="nav-item">
+				 <a class="nav-link text-white menu-hover" asp-controller="Reportes" asp-action="Index">
+				 Reportes
+				 </a>
+			</li>
+
+		</ul>
+
+		<!-- CERRAR SESION -->
+         <a class="btn btn-dark btn-sm btn-logout" asp-controller="Login" asp-action="Logout">
+		 Cerrar Sesión
+		 </a>
+
+		</div>
+
+	</div>
+
+</nav>
+	
+<div class="container mt-4">
+	<div class="header-hiraoka">
+		<h2>Cambiar Estado de Garantía</h2>
+	</div>
+	
+	<div class="card-section">
+		<h4 class="titulo-seccion">
+			Información de la Garantía
+		</h4>
+		
+		<div class="row mb-3">
+			<div class="col-md-3">
+				<label class="fw-bold">Código</label>
+				<input type="text" class="form-control" value="@Model.Codigo" readonly>
+			</div>
+			
+			<div class="col-md-3">
+				<label class="fw-bold">Fecha</label>
+				<input type="text" class="form-control" value="@Model.FechaSolicitud.ToString("dd/MM/yyyy")" readonly>
+			</div>
+			
+			<div class="col-md-6">
+				<label class="fw-bold">Cliente</label>
+				<input type="text" class="form-control" value="@($"{Model.DetalleVenta.Venta.Cliente.Nombres} {Model.DetalleVenta.Venta.Cliente.Apellidos}")" readonly>
+			</div>
+			
+		</div>
+		
+		<div class="row mb-3">
+			<div class="col-md-6">
+				<label class="fw-bold">Producto</label>
+				<input type="text" class="form-control" value="@Model.DetalleVenta.Producto.Nombre" readonly>
+			</div>
+			
+			<div class="col-md-3">
+				<label class="fw-bold">Estado Actual</label>
+				<input type="text" class="form-control" value="@Model.Estado" readonly>
+			</div>
+			
+		</div>
+		
+	</div>
+	
+	<div class="card-section">
+		<h4 class="titulo-seccion">
+			Nuevo Estado
+		</h4>
+		
+		<form asp-action="GuardarEstado" asp-controller="Garantia" method="post">
+			<input type="hidden" name="idGarantia" value="@Model.IdGarantia">
+			
+			<div class="row">
+				<div class="col-md-4">
+					<label>Seleccione Estado</label>
+						<select id="estado" name="estado" class="form-select" @(Model.Estado == "FINALIZADA" || Model.Estado == "CANCELADA" ? "disabled" : "")>
+							@if (Model.Estado == "REGISTRADA")
+							{
+								<option value="REGISTRADA" selected>REGISTRADA</option>
+								<option value="EN PROCESO">EN PROCESO</option>
+								<option value="CANCELADA">CANCELADA</option>
+							}
+							else if (Model.Estado == "EN PROCESO")
+							{
+								<option value="EN PROCESO" selected>EN PROCESO</option>
+								<option value="FINALIZADA">FINALIZADA</option>
+								<option value="CANCELADA">CANCELADA</option>
+							}
+							else if (Model.Estado == "FINALIZADA")
+							{
+								<option value="FINALIZADA" selected>FINALIZADA</option>
+							}
+							else
+							{
+								<option value="CANCELADA" selected>CANCELADA</option>
+							}
+						</select>
+					
+				</div>
+				
+			</div>
+			
+			<div class="mt-4">
+				@if(Model.Estado=="FINALIZADA" || Model.Estado=="CANCELADA")
+				{
+					<button class="btn btn-secondary" disabled>
+						Garantía Cerrada
+					</button>
+				}
+				else
+				{
+					<button type="submit" class="btn btn-hiraoka">
+						Guardar Estado
+					</button>
+				}
+				
+				<a asp-action="Listado" asp-controller="Garantia" class="btn btn-secondary">
+					Volver	
+				</a>
+				
+			</div>
+			
+		</form>
+		
+	</div>
+	
+</div>
+				
+						
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+	<script>
+
+			document.querySelector("form").addEventListener("submit", function(e) {
+
+				let estado = document.getElementById("estado").value;
+
+				if (estado === "FINALIZADA") {
+
+					if (!confirm("¿Está seguro de finalizar esta garantía? Esta acción ya no podrá modificarse.")) {
+						e.preventDefault();
+					}
+
+				}
+
+				if (estado === "CANCELADA") {
+
+					if (!confirm("¿Está seguro de cancelar esta garantía? Esta acción ya no podrá modificarse.")) {
+						e.preventDefault();
+					}
+
+				}
+
+			});
+
+	</script>
+
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,245 @@
+﻿body{
+    background:#f5f5f5;
+}
+
+.header-hiraoka{
+    background:#D71920;
+    color:white;
+    padding:20px;
+    border-radius:10px 10px 0 0;
+}
+
+.card-section{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0px 2px 8px rgba(0,0,0,.10);
+}
+
+.titulo-seccion{
+    color:#D71920;
+    font-weight:bold;
+    margin-bottom:15px;
+    border-bottom:2px solid #D71920;
+    padding-bottom:5px;
+}
+
+.btn-hiraoka{
+    background:#D71920;
+    color:white;
+    border:none;
+}
+
+.btn-hiraoka:hover{
+    background:#B11217;
+    color:white;
+}
+
+.table thead{
+    background:#D71920;
+    color:white;
+}
+
+.totales{
+    border:2px solid #D71920;
+    border-radius:10px;
+    padding:15px;
+    background:white;
+}
+
+.nav-hiraoka{
+    background:#e30613;
+    padding:0;
+}
+
+.nav-hiraoka .navbar-brand{
+    color:white !important;
+    font-weight:bold;
+    font-size:24px;
+}
+
+.nav-hiraoka .nav-link{
+    color:white !important;
+    font-weight:500;
+    margin-left:15px;
+}
+
+.nav-hiraoka .nav-link:hover{
+    color:#ffd9d9 !important;
+}
+
+/* Efecto hover en menú */
+.menu-hover{
+    transition: all 0.3s ease;
+}
+
+.menu-hover:hover{
+    transform: scale(1.05);
+    color:#ffd9d9 !important;
+}
+
+/* ===== EFECTO DROPDOWN ===== */
+.dropdown-menu{
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    overflow: hidden;
+
+    /* animación base */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    display: block;
+    visibility: hidden;
+}
+
+/* cuando Bootstrap lo activa */
+.dropdown-menu.show{
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+/* items */
+.dropdown-item{
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover{
+    background:#e30613;
+    color:white;
+    transform: translateX(5px);
+}
+
+
+.btn-logout{
+    background:#212529;
+    color:white;
+    border:none;
+}
+
+.btn-logout:hover{
+    background:#000;
+    color:white;
+}
+
+.hero-hiraoka{
+    background: linear-gradient(
+        135deg,
+        #e30613,
+        #b11217
+    );
+
+    color:white;
+
+    padding:60px 40px;
+
+    text-align:center;
+
+    border-radius:0 0 15px 15px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.hero-hiraoka h1{
+    font-size:42px;
+    font-weight:bold;
+}
+
+.hero-hiraoka p{
+    font-size:18px;
+    margin-top:10px;
+}
+
+.accesos-section {
+    overflow: hidden;
+}
+
+.acceso-reporte {
+    display: block;
+    height: 100%;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    text-decoration: none !important;
+    color: #222 !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s ease;
+}
+
+.acceso-reporte:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+}
+
+.acceso-icono {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 25px;
+}
+
+.acceso-reporte h5 {
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #222 !important;
+}
+
+.acceso-reporte p {
+    min-height: 48px;
+    margin-bottom: 18px;
+    color: #777 !important;
+    font-size: 14px;
+}
+
+.acceso-reporte span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.acceso-ventas {
+    border-top: 4px solid #e30613;
+}
+
+.acceso-ventas .acceso-icono {
+    background: #fde8ea;
+    color: #e30613;
+}
+
+.acceso-ventas span {
+    color: #e30613;
+}
+
+.acceso-garantias {
+    border-top: 4px solid #b0000a;
+}
+
+.acceso-garantias .acceso-icono {
+    background: #f8e3e5;
+    color: #b0000a;
+}
+
+.acceso-garantias span {
+    color: #b0000a;
+}
+
+.acceso-todos {
+    border-top: 4px solid #555;
+}
+
+.acceso-todos .acceso-icono {
+    background: #eeeeee;
+    color: #444;
+}
+
+.acceso-todos span {
+    color: #444;
+}

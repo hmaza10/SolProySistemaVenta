@@ -1,0 +1,412 @@
+﻿@using X.PagedList.Mvc.Core
+@using X.PagedList
+
+@model X.PagedList.IPagedList<ProySistemaVenta.Models.Venta>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Listado de Ventas</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+	  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet" href="~/css/listado.css" />
+
+</head>
+
+<body>
+
+	<nav class="navbar navbar-expand-lg nav-hiraoka">
+
+		<div class="container-fluid">
+
+			<!-- LOGO -->
+			<a class="navbar-brand text-white fw-bold" asp-controller="InicioAsesor" asp-action="InicioAsesor">
+				Hiraoka
+			</a>
+
+			<!-- BOTON RESPONSIVE -->
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+
+				<span class="navbar-toggler-icon"></span>
+
+			</button>
+
+			<!-- MENU -->
+			<div class="collapse navbar-collapse" id="menuPrincipal">
+
+				<ul class="navbar-nav me-auto">
+
+					<!-- INICIO -->
+					<li class="nav-item">
+						<a class="nav-link text-white menu-hover" asp-controller="InicioAsesor" asp-action="InicioAsesor">
+							Inicio
+						</a>
+					</li>
+
+					<!-- VENTA -->
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle text-white menu-hover" href="#" role="button" data-bs-toggle="dropdown">
+							Venta
+						</a>
+
+						<ul class="dropdown-menu animate-menu">
+							<li>
+								<a class="dropdown-item" asp-controller="Venta" asp-action="Nuevo">
+									Registrar Venta
+								</a>
+							</li>
+
+							<li>
+								<a class="dropdown-item" asp-controller="Venta" asp-action="Listado">
+									Listado de Ventas
+								</a>
+							</li>
+						</ul>
+					</li>
+
+					<!-- GARANTIA -->
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle text-white menu-hover" href="#" role="button" data-bs-toggle="dropdown">
+							Garantía
+						</a>
+
+						<ul class="dropdown-menu animate-menu">
+							<li>
+								<a class="dropdown-item" asp-controller="Garantia" asp-action="Nuevo">
+									Registrar Garantía
+								</a>
+							</li>
+
+							<li>
+								<a class="dropdown-item" asp-controller="Garantia" asp-action="Listado">
+									Listado de Garantías
+								</a>
+							</li>
+						</ul>
+					</li>
+
+					<!-- REPORTES -->
+					<li class="nav-item">
+						<a class="nav-link text-white menu-hover" asp-controller="Reportes" asp-action="Index">
+							Reportes
+						</a>
+					</li>
+
+				</ul>
+
+				<!-- CERRAR SESION -->
+				<a class="btn btn-dark btn-sm btn-logout" asp-controller="Login" asp-action="Logout">
+					Cerrar Sesión
+				</a>
+
+			</div>
+
+		</div>
+
+	</nav>
+
+<!-- CONTENIDO -->
+<div class="container mt-4">
+
+<div class="header-hiraoka">
+	<h2>Listado de Ventas</h2>
+</div>
+
+<div class="card-section">
+
+    <h4 class="titulo-seccion">
+        Buscar Ventas
+    </h4>
+
+    <form asp-action="Listado" method="get">
+
+        <div class="row">
+
+            <div class="col-md-2">
+                <label>DNI Cliente</label>
+                <input id="filtroDni" type="text" name="dni" class="form-control" value="@ViewBag.Dni">
+            </div>
+
+            <div class="col-md-3">
+                <label>Cliente</label>
+                <input id="filtroCliente" type="text" name="cliente" class="form-control" value="@ViewBag.Cliente">
+            </div>
+
+            <div class="col-md-2">
+                <label>Documento</label>
+
+                <select id="filtroDocumento" name="tipoDocumento" class="form-select">
+					
+					<option value="">Todos</option>
+					<option value="B" selected="@(ViewBag.TipoDocumento=="B")">Boleta</option>
+					<option value="F" selected="@(ViewBag.TipoDocumento=="F")">Factura</option>
+				</select>
+
+            </div>
+
+            <div class="col-md-2">
+                <label>Método Pago</label>
+
+                <select id="filtroMetodo" name="metodoPago" class="form-select">
+					
+					<option value="">Todos</option>
+					
+					<option selected="@(ViewBag.MetodoPago=="CONTADO")">CONTADO</option>
+					<option selected="@(ViewBag.MetodoPago=="TARJETA")">TARJETA</option>
+					<option selected="@(ViewBag.MetodoPago=="BILLETERA")">BILLETERA</option>
+					<option selected="@(ViewBag.MetodoPago=="TRANSFERENCIA")">TRANSFERENCIA</option>
+					<option selected="@(ViewBag.MetodoPago=="CREDITO_HIRAOKA")">CREDITO_HIRAOKA</option>
+
+               </select>
+
+            </div>
+
+            <div class="col-md-2">
+                <label>Estado</label>
+
+                <select id="filtroEstado" name="estado" class="form-select">
+					
+					<option value="">Todos</option>
+					
+					<option selected="@(ViewBag.Estado=="ACTIVO")">ACTIVO</option>
+					<option selected="@(ViewBag.Estado=="ANULADO")">ANULADO</option>
+				
+				</select>
+
+            </div>
+
+            <div class="col-md-1 d-flex align-items-end">
+
+                <button type="submit" class="btn btn-hiraoka w-100">
+					Buscar
+				</button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div class="card-section">
+	
+	<h4 class="titulo-seccion">
+		Ventas Registradas
+	</h4>
+	
+	@if (TempData["mensaje"] != null)
+	{
+		<div class="alert alert-success">
+			@TempData["mensaje"]
+		</div>
+	}
+
+	@if (TempData["error"] != null)
+	{
+		<div class="alert alert-danger">
+			@TempData["error"]
+		</div>
+	}
+	<div id="tablaVentas" class="table-responsive">
+		<table class="table table-bordered table-hover align-middle tabla-hiraoka">
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Documento</th>
+					<th>DNI</th>
+					<th>Cliente</th>
+					<th>Fecha</th>
+					<th>Total</th>
+					<th>Método Pago</th>
+					<th>Entrega</th>
+					<th>Estado</th>
+					<th>Acciones</th>
+				</tr>
+				
+			</thead>
+			
+			<tbody>
+				@foreach (var v in Model)
+				{
+					<tr>
+						<td>@v.IdVenta</td>
+
+						<td>
+							@v.Serie - @v.NumeroDocumento
+						</td>
+
+						<td>@v.Cliente.Dni</td>
+
+						<td>
+							@v.Cliente.Nombres @v.Cliente.Apellidos
+						</td>
+						
+						<td>@v.FechaVenta.ToString("dd/MM/yyyy")</td>
+						
+						<td>S/ @v.Total.ToString("0.00")</td>
+						
+						<td>@v.Pago.MetodoPago</td>
+						
+						<td>@v.TipoEntrega</td>
+						
+						<td>
+							@if (v.Estado=="ACTIVO")
+							{
+								<span class="badge bg-success">
+									ACTIVO
+								</span>
+							}
+							
+							else
+							{
+								<span class="badge bg-danger">
+									ANULADO									
+								</span>
+							}
+							
+						</td>
+						
+						<td>
+							<div class="d-flex justify-content-center gap-2">
+								
+								@if (v.Estado == "ACTIVO")
+								{
+									<button type="button" class="btn btn-danger btn-sm" onclick="abrirModal(@v.IdVenta)">
+										<i class="bi bi-x-circle-fill"></i>
+										Anular
+									</button>
+								}
+								
+								<a asp-action="Detalle" asp-route-id="@v.IdVenta" class="btn btn-secondary btn-sm">
+									<i class="bi bi-eye-fill"></i>
+									Ver Detalle
+								</a>
+								
+							</div>
+							
+						</td>
+						
+					</tr>
+					}
+					
+				</tbody>
+				
+			</table>
+			
+		</div>
+
+<div class="d-flex justify-content-center mt-4">
+
+    @Html.PagedListPager(Model,page => Url.Action("Listado", new
+        {
+            page,
+            dni = ViewBag.Dni,
+            cliente = ViewBag.Cliente,
+            tipoDocumento = ViewBag.TipoDocumento,
+            metodoPago = ViewBag.MetodoPago,
+            estado = ViewBag.Estado
+        }),
+        new PagedListRenderOptions
+        {
+            Display = PagedListDisplayMode.IfNeeded,
+
+            DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+            DisplayLinkToLastPage = PagedListDisplayMode.Always,
+            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+
+            MaximumPageNumbersToDisplay = 5,
+
+            UlElementClasses = new[] { "pagination" },
+            LiElementClasses = new[] { "page-item" },
+            PageClasses = new[] { "page-link" }
+        })
+
+</div>
+
+<!-- BOTÓN -->
+<div class="mt-3 text-end">
+
+	<a asp-controller="Venta" asp-action="Nuevo" class="btn btn-hiraoka">
+
+		Registrar Nueva Venta
+
+	</a>
+
+</div>
+
+</div>
+
+</div>
+
+	<div class="modal fade" id="modalAnular" tabindex="-1">
+		<div class="modal-dialog">
+			<div class="modal-content">
+
+				<form asp-controller="Venta" asp-action="AnularVenta" method="post">
+
+					<div class="modal-header">
+						<h5 class="modal-title">Autorización del Administrador</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+
+					<div class="modal-body">
+
+						<input type="hidden" id="idVenta" name="idVenta" />
+
+						<div class="mb-3">
+							<label>Usuario</label>
+							<input type="text" name="usuario" class="form-control" required />
+						</div>
+
+						<div class="mb-3">
+							<label>Contraseña</label>
+							<input type="password" name="clave" class="form-control" required />
+						</div>
+
+					</div>
+
+					<div class="modal-footer">
+						<button class="btn btn-danger">
+							Confirmar Anulación
+						</button>
+					</div>
+
+				</form>
+
+			</div>
+		</div>
+	</div>
+
+	<script>
+
+			function abrirModal(id) {
+
+				document.getElementById("idVenta").value = id;
+
+				var modal = new bootstrap.Modal(document.getElementById("modalAnular"));
+
+				modal.show();
+			}
+
+	</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
